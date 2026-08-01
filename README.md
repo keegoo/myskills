@@ -8,12 +8,15 @@ Turn a podcast episode into a structured research digest: extract the 3–5 most
 /digest 175
 ```
 
-It downloads the episode via `rssget`, transcribes it with a local
-`whisper-server`, then uses Claude Haiku to find key insights and Claude Sonnet
+It downloads the episode via [rssget][dgt-1], transcribes it with a local
+[whisper-server][dgt-2], then uses Claude Haiku to find key insights and Claude Sonnet
 for deep enrichment. The final digest is printed as rendered Markdown to the
 screen.
 
-**Requirements:** `rssget`, `whisper-server` (local, port 8080), and `ANTHROPIC_API_KEY`.
+**Requirements:** `rssget`, `whisper-server`.
+
+[dgt-1]: https://github.com/keegoo/rssget
+[dgt-2]: https://github.com/ggml-org/whisper.cpp
 
 ## Install
 
