@@ -20,7 +20,7 @@ screen.
 
 ## Install
 
-Skills are symlinked into `~/.claude/skills/`, the standard location for third-party Claude Code skills.
+Skills are copied into `~/.claude/skills/`, the standard location for third-party Claude Code skills.
 
 ```bash
 ~$ ./install.sh        # Install all skills
@@ -33,4 +33,4 @@ Then register the skills directory with Claude once:
 claude config set skills_path ~/.claude/skills
 ```
 
-After that, `/digest` appears in your Claude Code skill list. The symlink means editing the skill in this repo is reflected immediately — no reinstall needed.
+After that, `/digest` appears in your Claude Code skill list. To update a skill later, re-run `./install.sh digest`.

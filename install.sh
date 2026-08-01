@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh — Symlink myskills into ~/.claude/skills/
+# install.sh — Copy myskills into ~/.claude/skills/
 #
 # Usage:
 #   ./install.sh           # install all skills
@@ -22,11 +22,7 @@ install_skill() {
         return 1
     fi
 
-    # Remove existing symlink or file
-    rm -f "${dst}"
-
-    # Symlink so edits to the source are reflected immediately
-    ln -s "${src}" "${dst}"
+    cp "${src}" "${dst}"
     echo "✓ Installed: ${name} → ${dst}"
 }
 
@@ -50,3 +46,5 @@ fi
 echo ""
 echo "Done. Make sure ~/.claude/skills is in your skills_path:"
 echo "  claude config set skills_path ~/.claude/skills"
+echo ""
+echo "To update a skill later, re-run: ./install.sh <skill>"
