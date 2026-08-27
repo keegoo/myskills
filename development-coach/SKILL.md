@@ -1,5 +1,6 @@
 ---
 name: development-coach
+version: 1.1.0
 description: >-
   Turn a requirement, feature idea, or vague concept into a clear, sequential
   development plan written to docs/development-plan.md — goal, architecture,
