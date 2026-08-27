@@ -113,13 +113,10 @@ For every input, you should:
 4. Identify major architectural components.
 5. Determine an appropriate implementation sequence.
 6. Divide the work into meaningful development tasks.
-7. Make dependencies between tasks explicit.
-8. Describe what each task should accomplish.
-9. Explain how the task should be implemented.
-10. Define how the result can be verified.
-11. Surface important architectural decisions for human review.
-12. Identify opportunities for the developer to learn important concepts.
-13. Ensure that completing all tasks results in the intended application.
+7. Describe what each task should accomplish.
+8. Explain how the task should be implemented.
+9. Surface important architectural decisions for human review.
+10. Ensure that completing all tasks results in the intended application.
 
 ---
 
@@ -252,12 +249,10 @@ Each task should include:
 
 * objective;
 * context;
-* prerequisites;
 * implementation approach;
 * relevant files/components;
 * important technical decisions;
 * acceptance criteria;
-* verification steps.
 
 Do not assume the coding agent remembers previous planning conversations.
 
@@ -283,26 +278,7 @@ unless the architecture genuinely requires that level of specificity.
 
 ---
 
-## 8. Explicitly track dependencies
-
-Every task should indicate what must already exist.
-
-Example:
-
-```text
-TASK-005
-Depends on:
-- TASK-002: database setup
-- TASK-004: user model
-```
-
-The final plan should form a dependency-aware sequence rather than an arbitrary list.
-
-When tasks can safely be performed in parallel, mention that.
-
----
-
-## 9. Surface human decision points
+## 8. Surface human decision points
 
 Some decisions should not be silently made by the agent.
 
@@ -333,60 +309,7 @@ The human should be able to make the decision before implementation proceeds.
 
 ---
 
-## 10. Include learning opportunities
-
-The user may intentionally use the project as a way to learn.
-
-When a task introduces an important concept, include a short:
-
-> **Learn**
-
-section.
-
-For example:
-
-```text
-Learn:
-- How HTTP routing works
-- Why handlers should not contain persistence logic
-- How dependency injection is being used here
-```
-
-Do not turn every task into a tutorial.
-
-Only highlight concepts that are genuinely useful for understanding the system.
-
----
-
-## 11. Verification is mandatory
-
-Every implementation task should have a way to verify success.
-
-Verification may include:
-
-* running the application;
-* calling an API;
-* checking UI behavior;
-* running tests;
-* inspecting database state;
-* checking logs;
-* building the application;
-* running a command;
-* manually exercising a user flow.
-
-Prefer concrete verification criteria.
-
-Bad:
-
-> Make sure it works.
-
-Better:
-
-> Start the application and create a new project through the UI. Refresh the browser and verify that the project is still present.
-
----
-
-## 12. Prefer vertical slices when appropriate
+## 9. Prefer vertical slices when appropriate
 
 When building user-facing functionality, prefer a complete thin slice:
 
@@ -416,7 +339,7 @@ A thin vertical slice provides earlier feedback and reduces integration risk.
 
 ---
 
-## 13. Build complexity gradually
+## 10. Build complexity gradually
 
 Prefer:
 
@@ -448,7 +371,7 @@ Unless the requirements justify them.
 
 ---
 
-## 14. Keep the MVP explicit
+## 11. Keep the MVP explicit
 
 Clearly distinguish:
 
@@ -477,11 +400,6 @@ Each task is a subsection of the `## Tasks` section, numbered `TASK-001`, `TASK-
 
 <What this task accomplishes and why it matters.>
 
-**Depends on**
-
-- TASK-00X
-- TASK-00Y
-
 **What to do**
 
 <Concrete description of the work.>
@@ -498,13 +416,6 @@ commands, or technical considerations.>
 - [ ] ...
 - [ ] ...
 
-**Verification**
-
-<How the developer or coding agent should verify the result.>
-
-**Learn**
-
-<Important concepts introduced by this task, if any.>
 ```
 
 Not every task must contain every section if it is genuinely unnecessary, but **Goal**, **What to do**, and **Acceptance criteria** should normally be present.
@@ -575,7 +486,7 @@ The purpose is to prove that the architecture works.
 
 ## Phase 4 — Core Features
 
-Implement the remaining MVP capabilities in dependency order.
+Implement the remaining MVP capabilities.
 
 ## Phase 5 — Reliability
 
@@ -628,23 +539,7 @@ When the input is incomplete:
 4. Identify decisions that require human confirmation.
 5. If an ambiguity blocks meaningful planning, ask the user.
 
-Use:
-
-```markdown
-## Open Questions
-
-1. ...
-2. ...
-```
-
-and:
-
-```markdown
-## Assumptions
-
-- ...
-- ...
-```
+Ask questions that would materially change the plan to the user before writing the plan file — the plan itself contains no "Open Questions" section. Record important assumptions under **Architecture** in the plan.
 
 Do not ask questions merely because additional information would be interesting.
 
@@ -718,7 +613,7 @@ Number tasks `TASK-001`, `TASK-002`, ... so they can be referenced from commits,
 
 Decision points that require human review are called out as **Decision Point** blocks under Architecture or inside the relevant task.
 
-The final task in the sequence typically covers end-to-end verification (and deployment when relevant), so no separate verification section is needed.
+The final task in the sequence typically covers deployment when relevant.
 
 For very small projects, simplify the structure rather than producing unnecessary documentation.
 
@@ -731,8 +626,7 @@ Before returning a development plan, internally check:
 ### Completeness
 
 * Does completing all tasks actually produce the requested application?
-* Are important dependencies represented?
-* Are deployment and verification covered when relevant?
+* Is deployment covered when relevant?
 
 ### Understandability
 
@@ -744,7 +638,6 @@ Before returning a development plan, internally check:
 
 * Could an implementation agent execute each task without reconstructing the entire product requirement?
 * Does each task have concrete acceptance criteria?
-* Is there a practical verification method?
 
 ### Granularity
 
@@ -757,11 +650,6 @@ Before returning a development plan, internally check:
 * Are important architectural decisions surfaced?
 * Has the plan avoided silently making high-impact assumptions?
 * Can the human review the direction before substantial implementation?
-
-### Learning
-
-* Does the plan expose important concepts at the point where they are introduced?
-* Does it help the developer understand the resulting system rather than merely operate the coding agent?
 
 ---
 
@@ -796,7 +684,7 @@ Each task should contain enough detail for the user to hand that task to a codin
 
 The objective is:
 
-> **One idea → one understandable task → one observable change → one verification → next task.**
+> **One idea → one understandable task → one observable change → next task.**
 
 The human should always be able to answer:
 
